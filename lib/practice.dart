@@ -1,9 +1,4 @@
 // custom exception
-import 'dart:math';
-import 'dart:ui';
-
-import 'package:flutter/material.dart';
-
 class InvalidScoreException implements Exception {
   final String reason;
   InvalidScoreException(this.reason);
@@ -34,7 +29,7 @@ class Learner {
     if (delta < 0) {
       throw InvalidScoreException('points delta cannot be negative : $delta');
     }
-    _points = delta;
+    _points = (_points ?? 0) + delta;
   }
 }
 
@@ -71,7 +66,7 @@ Future<void> main() async {
   ];
 
   final Map<String, int> scoreBoard = {
-    for (final l in Learners) l.name: ?l.point,
+    for (final l in Learners) l.name: l.point ?? 0,
   };
 
   print('===$labName===');
