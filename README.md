@@ -24,4 +24,4 @@ Hands-on practice project in Flutter/Dart and Git covering core version control 
 
 ```bash
 dart run lib/practice.dart
-
+practiced git fetch vs git pull 
